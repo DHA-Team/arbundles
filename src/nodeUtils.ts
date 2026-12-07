@@ -13,9 +13,8 @@ const driver: typeof nodeDriver = nodeDriver["default"] ? nodeDriver["default"] 
 export class CryptoDriver extends driver {
   public getPublicKey(jwk: JWKInterface): string {
     return createPublicKey({
-      key: this.jwkToPem(jwk),
-      type: "pkcs1",
-      format: "pem",
+      key: { ...jwk },
+      format: "jwk",
     })
       .export({
         format: "pem",

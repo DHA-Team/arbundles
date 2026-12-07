@@ -1,8 +1,8 @@
 import Rsa4096Pss from "../Rsa4096Pss";
-import { jwkTopem } from "arweave/node/lib/crypto/pem";
+import { createPrivateKey } from "crypto";
 import testKey from "../../../__tests__/test_key0.json";
 
-const privateKey = jwkTopem(testKey);
+const privateKey = createPrivateKey({ key: testKey, format: "jwk" }).export({ type: "pkcs1", format: "pem" }).toString();
 const publicKey = testKey.n;
 
 describe("given we have a Rsa4096Pss instance", () => {
