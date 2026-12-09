@@ -9,7 +9,9 @@ describe("getSignatureData", () => {
       const item = createData(testString, signer);
       const result = await getSignatureData(item);
       expect(result).toBeInstanceOf(Uint8Array);
-      expect(result).toEqual(Buffer.from("b21a5aa9dfb043fd68ed8558b8a2588d4140ffbdabadfab8fe27ae27bcbce7bc73dcfaf770dc96fd251055301100bdf1", "hex"));
+      expect(Buffer.from(result)).toEqual(
+        Buffer.from("b21a5aa9dfb043fd68ed8558b8a2588d4140ffbdabadfab8fe27ae27bcbce7bc73dcfaf770dc96fd251055301100bdf1", "hex"),
+      );
     });
   });
 });
