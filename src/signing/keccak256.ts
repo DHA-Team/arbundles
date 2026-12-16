@@ -73,7 +73,7 @@ function isHexPrefixed(value: any) {
   return value.startsWith("0x");
 }
 
-function intToBuffer(i: number) {
+function intToBuffer(i: number): Buffer {
   const hex = intToHex(i);
   return Buffer.from(padToEven(hex.slice(2)), "hex");
 }
