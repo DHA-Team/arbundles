@@ -189,7 +189,8 @@ describe("Tag tests", function () {
   });
 
   it("should correctly encode/decode random tags", function () {
-    const randomTags = generateRandomTags();
+    // max 19 tags of up to 98 + 98 hex chars stays under MAX_TAG_BYTES
+    const randomTags = generateRandomTags(randomInt(1, 20), 50);
     const serializedTags = serializeTags(randomTags);
     const deTags = deserializeTags(serializedTags);
     expect(deTags).toEqual(randomTags);
