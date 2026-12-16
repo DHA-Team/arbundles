@@ -4,7 +4,7 @@
         "outDir": "./build/web/esm",
         "paths": {
             "$/utils": [
-                "webUtils.ts"
+                "./src/webUtils.ts"
             ]
         }
     },

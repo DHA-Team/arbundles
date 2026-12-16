@@ -127,13 +127,16 @@ export class FileBundle implements BundleInterface {
 
   public async *getHeaders(): AsyncGenerator<{ offset: number; id: string }> {
     const handle = await promises.open(this.headerFile, "r");
-    for (let i = 32; i < 32 + 64 * (await this.length()); i += 64) {
-      yield {
-        offset: byteArrayToLong(await read(handle.fd, Buffer.allocUnsafe(32), 0, 32, i).then((r) => r.buffer)),
-        id: await read(handle.fd, Buffer.allocUnsafe(32), 0, 32, i + 32).then((r) => base64url.encode(r.buffer)),
-      };
+    try {
+      for (let i = 32; i < 32 + 64 * (await this.length()); i += 64) {
+        yield {
+          offset: byteArrayToLong(await read(handle.fd, Buffer.allocUnsafe(32), 0, 32, i).then((r) => r.buffer)),
+          id: await read(handle.fd, Buffer.allocUnsafe(32), 0, 32, i + 32).then((r) => base64url.encode(r.buffer)),
+        };
+      }
+    } finally {
+      await handle.close();
     }
-    await handle.close();
   }
 
   private async *itemsGenerator(): AsyncGenerator<FileDataItem> {

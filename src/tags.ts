@@ -14,7 +14,7 @@ export class AVSCTap {
   protected buf: Buffer;
   protected pos: number;
 
-  constructor(buf = Buffer.alloc(MAX_TAG_BYTES), pos = 0) {
+  constructor(buf: Buffer = Buffer.alloc(MAX_TAG_BYTES), pos = 0) {
     this.buf = buf;
     this.pos = pos;
   }

@@ -2,13 +2,15 @@
   "compilerOptions": {
     "target": "ESNext",
     "module": "ESNext",
-    "moduleResolution": "nodenext",
+    "moduleResolution": "bundler",
     "skipLibCheck": true,
     "allowSyntheticDefaultImports": true,
     "allowJs": true,
     "declaration": true,
     "lib": ["es2019", "dom"],
+    "types": ["node", "jest"],
     "esModuleInterop": true,
+    "strict": false,
     "alwaysStrict": true,
     "sourceMap": true,
     "forceConsistentCasingInFileNames": true,
@@ -20,11 +22,10 @@
     "noImplicitAny": false,
     "noImplicitThis": false,
     "strictNullChecks": true,
-    "baseUrl": "./src",
     "rootDir": ".",
     "outDir": "./build/node/esm",
     "paths": {
-      "$/utils": ["nodeUtils.ts"]
+      "$/utils": ["./src/nodeUtils.ts"]
     }
   },
   "ts-node": {
